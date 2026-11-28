@@ -46,7 +46,7 @@ export const options = {
   summaryTrendStats: ["avg", "med", "p(90)", "p(95)", "p(99)", "max"],
 };
 
-export default function () {
+export default function visit() {
   // A visit: land on 2-4 pages with "reading" pauses, like a real person.
   const pages = 2 + Math.floor(Math.random() * 3);
   for (let i = 0; i < pages; i++) {
