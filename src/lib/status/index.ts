@@ -6,6 +6,7 @@ import { jobsStatus } from "./inngest";
 import { emailStatus } from "./resend";
 import { errorsStatus } from "./sentry";
 import { siteStatus } from "./site";
+import { paymentsStatus } from "./stripe";
 import type { ServiceStatus } from "./types";
 import { deploysStatus } from "./vercel";
 
@@ -54,4 +55,9 @@ export async function getEmailStatus() {
   "use cache";
   cacheLife(minute);
   return safe(emailStatus);
+}
+export async function getPaymentsStatus() {
+  "use cache";
+  cacheLife(minute);
+  return safe(paymentsStatus);
 }

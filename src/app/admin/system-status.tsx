@@ -7,6 +7,7 @@ import {
   getEmailStatus,
   getErrorsStatus,
   getJobsStatus,
+  getPaymentsStatus,
   getSiteStatus,
   getUptimeStatus,
   type ServiceStatus,
@@ -19,6 +20,7 @@ const checks = [
   { name: "Deploys", load: getDeploysStatus },
   { name: "Background jobs", load: getJobsStatus },
   { name: "Emails", load: getEmailStatus },
+  { name: "Payments", load: getPaymentsStatus },
 ] as const;
 
 const dot: Record<ServiceStatus["state"] | "ok" | "warn" | "down", string> = {

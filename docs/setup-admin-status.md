@@ -11,6 +11,7 @@ a one-line summary, the latest few items, and a link to that service's dashboard
 | Deploys | Last 5 production deploys; warns if a deploy failed or the live site isn't on the newest build | `VERCEL_API_TOKEN`, `VERCEL_PROJECT_ID`, `VERCEL_TEAM_ID` |
 | Background jobs | Inngest runs for `contact/submitted` in the last 7 days, failed count | nothing extra (uses `INNGEST_SIGNING_KEY`) |
 | Emails | Last 10 Resend emails and their delivery status | a full-access Resend key (see below) |
+| Payments | Askale's own Stripe: care plans and monthly income, failed care-plan payments, overdue and open invoices, balance, next payout | `STRIPE_READ_KEY` (read-only restricted key) |
 
 Results are cached for about a minute. A card without its keys shows "Not connected" and the rest still work.
 A background job that fails after all retries is also sent to Sentry, so it shows on the Errors card and emails you.
@@ -30,6 +31,11 @@ Add each value in **Vercel → Settings → Environment Variables**, **Productio
    **Team ID** → `VERCEL_TEAM_ID`.
 4. **Resend**: if the Emails card says it needs a full-access key, create one under **API Keys**
    (Permission: Full access) → `RESEND_ADMIN_API_KEY`. The sending key stays as it is.
-5. **Inngest**: nothing to do.
+5. **Stripe** (Askale's own billing; client sites skip this): Stripe → **Developers → API keys** →
+   **Create restricted key** → "Providing this key to another website" or "Building your own integration" →
+   name it `askale admin status`, and set **Read** on exactly: *Balance*, *Customers*, *Invoices*,
+   *Payouts*, *Subscriptions*. Leave everything else at **None**. Copy the `rk_live_...` key →
+   `STRIPE_READ_KEY`. It can only look, never charge, refund or move money.
+6. **Inngest**: nothing to do.
 
 When a token expires, its card switches to "Problem" with the error, so you'll notice.
