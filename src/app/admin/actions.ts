@@ -7,6 +7,7 @@ import { z } from "zod";
 
 import { isAdminClaims, requireAdmin } from "@/lib/admin-auth";
 import { LEAD_STAGES } from "@/lib/leads";
+import { PROSPECT_STATUSES } from "@/lib/prospects";
 import { checkLoginRateLimit } from "@/lib/rate-limit";
 import { getSupabaseServer } from "@/lib/supabase/server";
 
@@ -61,4 +62,28 @@ export async function updateLeadStage(formData: FormData) {
   const { error } = await supabase.from("leads").update({ stage: parsed.data.stage }).eq("id", parsed.data.id);
   if (error) console.error("[admin] stage update failed", error.message);
   revalidatePath("/admin");
+}
+
+const prospectSchema = z.object({
+  id: z.string().uuid(),
+  status: z.enum(PROSPECT_STATUSES),
+  notes: z.string().trim().max(2000).optional(),
+});
+
+/** Saves Austin's review of a prospect; the next weekly lead-finder run reads it back. */
+export async function updateProspect(formData: FormData) {
+  const { supabase } = await requireAdmin();
+  const parsed = prospectSchema.safeParse({
+    id: formData.get("id"),
+    status: formData.get("status"),
+    notes: formData.get("notes") ?? undefined,
+  });
+  if (!parsed.success) return;
+
+  const { id, status, notes } = parsed.data;
+  const patch = notes === undefined ? { status } : { status, notes: notes || null };
+  // Runs as the signed-in admin, so the "Admins can update prospects" RLS policy applies.
+  const { error } = await supabase.from("prospects").update(patch).eq("id", id);
+  if (error) console.error("[admin] prospect update failed", error.message);
+  revalidatePath("/admin/prospects");
 }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 
 import { signOut } from "@/app/admin/actions";
@@ -52,7 +53,12 @@ async function Dashboard() {
         <SystemStatus />
       </div>
 
-      <h2 className="font-display mt-12 text-2xl font-medium">Pipeline</h2>
+      <div className="mt-12 flex flex-wrap items-baseline justify-between gap-3">
+        <h2 className="font-display text-2xl font-medium">Pipeline</h2>
+        <Link href="/admin/prospects" className="text-sm text-accent underline underline-offset-4">
+          Prospects from the weekly lead finder →
+        </Link>
+      </div>
       <ul className="mt-4 flex flex-wrap gap-2 font-mono text-xs">
         {LEAD_STAGES.map((s) => (
           <li key={s} className="rounded-full border border-border bg-card px-3 py-1">
