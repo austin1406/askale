@@ -1,5 +1,10 @@
 /** Shared marketing copy used across the home page and its dedicated sub-pages. */
 
+import { usd } from "@/lib/utils";
+import { site } from "@/site.config";
+
+const automationsOnly = site.pricing.find((p) => p.id === "automations")!;
+
 export const steps = [
   {
     mark: "Ask",
@@ -50,6 +55,6 @@ export const faqs = [
   },
   {
     q: "I already have a website. Can you just add automations?",
-    a: "Often, yes. On the audit call we'll look at what you have and whether it's worth keeping.",
+    a: `Yes. The ${automationsOnly.name} plan (${usd(automationsOnly.setup)} setup + ${usd(automationsOnly.monthly)}/mo) adds them to the site you already have. On the audit call we'll check that your site can support them.`,
   },
 ] as const;
