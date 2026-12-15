@@ -19,16 +19,32 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: site.name, url: site.url },
 };
 
-// LocalBusiness structured data helps Google show the business in local results.
+// Structured data for Google: the business (local results, logo) and the website (the site name
+// shown above search results instead of the bare domain). public/logo.png is the square logo.
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: site.name,
-  url: site.url,
-  email: site.email,
-  description: site.description,
-  areaServed: site.areaServed,
-  priceRange: "$$",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${site.url}/#business`,
+      name: site.name,
+      url: site.url,
+      logo: `${site.url}/logo.png`,
+      image: `${site.url}/logo.png`,
+      email: site.email,
+      description: site.description,
+      areaServed: site.areaServed,
+      priceRange: "$$",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      name: site.name,
+      alternateName: new URL(site.url).hostname,
+      url: `${site.url}/`,
+      publisher: { "@id": `${site.url}/#business` },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
