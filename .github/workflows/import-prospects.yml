@@ -50,6 +50,10 @@ jobs:
           ' leads.json > /dev/null || { echo "::error::leads must be a JSON array (max 50) of objects with name and city."; exit 1; }
           echo "Received $(jq length leads.json) prospects."
 
+      - name: Create table if missing (one-off)
+        run: |
+          docker run --rm -e DB_URL -v "$PWD:/work" -w /work postgres:17 bash scripts/prospects/apply-migration.sh
+
       - name: Import and export
         run: |
           docker run --rm -e DB_URL -v "$PWD:/work" -w /work postgres:17 \
