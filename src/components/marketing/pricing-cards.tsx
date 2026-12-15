@@ -6,12 +6,12 @@ import { cn, usd } from "@/lib/utils";
 import { site } from "@/site.config";
 
 /**
- * The two pricing tiers. `variant="full"` (the /pricing page) lists every feature;
+ * The pricing tiers from site.config.ts. `variant="full"` (the /pricing page) lists every feature;
  * `variant="compact"` (the home page teaser) shows the price and blurb only.
  */
 export function PricingCards({ variant = "full" }: { variant?: "full" | "compact" }) {
   return (
-    <div className="mt-14 grid gap-4 lg:grid-cols-2">
+    <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {site.pricing.map((plan) => {
         const featured = "featured" in plan && plan.featured;
         return (

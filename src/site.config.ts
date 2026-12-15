@@ -47,6 +47,21 @@ export const site = {
         "A short monthly report: leads, bookings, reviews",
       ],
     },
+    {
+      id: "automations",
+      name: "Automations only",
+      setup: 350,
+      monthly: 75,
+      blurb: "Keep the website you have. Add the automations that save you hours each week.",
+      features: [
+        "Works with your current site: Wix, WordPress and more",
+        "Online booking with automatic reminders",
+        "Missed-call text-back and instant lead follow-up",
+        "Review requests after each job",
+        "AI chat that answers your common questions",
+        "A short monthly report: leads, bookings, reviews",
+      ],
+    },
   ],
 } as const;
 

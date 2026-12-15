@@ -6,6 +6,7 @@ Clients pay through Stripe's dashboard, not through the website. There is no che
 |---|---|---|
 | Website only | $500 (50% deposit + 50% at launch) | $50 care plan |
 | Website + automations | $750 (50% deposit + 50% at launch) | $100 care plan |
+| Automations only (client keeps their site) | $350 (50% deposit + 50% at launch) | $75 care plan |
 
 Prices live in `src/site.config.ts`. If they change there, update the Stripe products below to match.
 
@@ -30,10 +31,13 @@ Prices live in `src/site.config.ts`. If they change there, update the Stripe pro
    | Website setup: final (50%) | $250 | One-time |
    | Website + automations setup: deposit (50%) | $375 | One-time |
    | Website + automations setup: final (50%) | $375 | One-time |
+   | Automations setup: deposit (50%) | $175 | One-time |
+   | Automations setup: final (50%) | $175 | One-time |
    | Website care plan | $50 / month | Recurring |
    | Website + automations care plan | $100 / month | Recurring |
+   | Automations care plan | $75 / month | Recurring |
 
-8. **Payment links for the care plans** (Payment Links → New, one per recurring product): turn on **collect customer's business name** and **phone number**; after payment, show the confirmation message from the templates below. Save both links in your notes. They're reusable for every client.
+8. **Payment links for the care plans** (Payment Links → New, one per recurring product, so three): turn on **collect customer's business name** and **phone number**; after payment, show the confirmation message from the templates below. Save both links in your notes. They're reusable for every client.
 
 Test the whole flow once in **test mode** (toggle top right) with Stripe's test bank account before using it with a real client.
 

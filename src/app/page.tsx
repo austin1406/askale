@@ -96,7 +96,7 @@ export default function Home() {
       {/* Pricing teaser */}
       <Section>
         <SectionHeader
-          title="Two plans. One-time setup, small monthly fee."
+          title="Three plans. One-time setup, small monthly fee."
           body="Fixed prices, agreed before any work starts. Cancel the monthly service anytime with 30 days' notice."
         />
         <PricingCards variant="compact" />
