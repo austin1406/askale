@@ -37,7 +37,7 @@ Guidance for Claude when working in this repo. Keep it short; update it whenever
 - `src/inngest/`: background job client and functions, served at `/api/inngest`
 - `src/emails/`: email templates
 - `supabase/migrations/`: all schema changes, as SQL migrations
-- `docs/`: setup guides (start with `docs/setup-contact-form.md`; billing in `docs/setup-stripe-payments.md`)
+- `docs/`: setup guides (start with `docs/setup-contact-form.md`; billing in `docs/setup-stripe-payments.md`; weekly lead finder in `docs/prospects.md`)
 - `src/site.config.ts`: all brand and business content
 - `src/app/globals.css`: brand color tokens (change colors there, not in components)
 

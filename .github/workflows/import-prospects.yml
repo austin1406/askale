@@ -1,0 +1,56 @@
+name: Import prospects
+
+# Run by the weekly lead finder (or by hand): saves new prospects into Supabase, skipping any
+# business already there, then prints every prospect's status so the next run can learn from
+# Austin's marks in /admin/prospects. Uses the same SUPABASE_DB_URL secret as backups.
+# Setup: docs/prospects.md
+
+on:
+  workflow_dispatch:
+    inputs:
+      leads:
+        description: "JSON array of new prospects. Leave as [] to only export statuses."
+        required: false
+        default: "[]"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prospects
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Import and export prospects
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      # Passed through env, never pasted into a script, so the JSON can't inject shell commands.
+      LEADS: ${{ inputs.leads }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check secret is set
+        run: |
+          if [ -z "$DB_URL" ]; then
+            echo "::error::Add the SUPABASE_DB_URL repository secret (see docs/backups.md)."
+            exit 1
+          fi
+
+      - name: Validate input
+        run: |
+          printf '%s' "${LEADS:-[]}" > leads.json
+          jq -e '
+            type == "array" and length <= 50 and
+            all(.[]; type == "object"
+              and (.name | type == "string" and length > 0)
+              and (.city | type == "string" and length > 0))
+          ' leads.json > /dev/null || { echo "::error::leads must be a JSON array (max 50) of objects with name and city."; exit 1; }
+          echo "Received $(jq length leads.json) prospects."
+
+      - name: Import and export
+        run: |
+          docker run --rm -e DB_URL -v "$PWD:/work" -w /work postgres:17 \
+            bash -euo pipefail -c 'psql "$DB_URL" -X -q -At -v payload="$(cat leads.json)" -f scripts/prospects/sync.sql'
