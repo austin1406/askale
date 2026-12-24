@@ -10,7 +10,7 @@ export function CalEmbed() {
     <iframe
       title="Book a free 30-minute audit call"
       src={`https://cal.com/${site.calLink}?embed=true&theme=light&layout=month_view`}
-      className="h-[680px] w-full rounded-2xl border border-border bg-card"
+      className="h-[680px] w-full rounded-md border border-border bg-card"
       loading="lazy"
     />
   );

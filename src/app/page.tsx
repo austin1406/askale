@@ -104,7 +104,7 @@ export default function Home() {
 
       {/* Closing CTA */}
       <section className="px-4 pb-20 sm:px-6">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-foreground px-6 py-14 text-background sm:px-12 sm:py-16">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-lg bg-foreground px-6 py-14 text-background sm:px-12 sm:py-16">
           <Ruler className="absolute inset-x-0 bottom-0 h-4 text-background/20" />
           <div className="relative grid gap-8 md:grid-cols-[1.4fr_auto] md:items-end">
             <div>

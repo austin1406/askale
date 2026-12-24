@@ -55,7 +55,7 @@ async function StatusCard({ name, load }: { name: string; load: () => Promise<Se
 
 function Card({ name, status }: { name: string; status?: ServiceStatus }) {
   return (
-    <div className="flex flex-col rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
+    <div className="flex flex-col rounded-md border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
       <div className="flex items-center justify-between gap-3">
         <h3 className="font-medium">{name}</h3>
         {status ? (

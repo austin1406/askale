@@ -18,7 +18,7 @@ export function PricingCards({ variant = "full" }: { variant?: "full" | "compact
           <div
             key={plan.id}
             className={cn(
-              "relative flex flex-col rounded-2xl border p-7 sm:p-8",
+              "relative flex flex-col rounded-md border p-7 sm:p-8",
               featured
                 ? "border-foreground bg-foreground text-background shadow-[var(--shadow-float)]"
                 : "border-border bg-card",

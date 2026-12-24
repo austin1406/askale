@@ -9,7 +9,7 @@ export function HeroVisual() {
   return (
     <div className="relative mx-auto w-full max-w-[560px] pt-6 pb-16" aria-hidden="true">
       {/* Browser frame */}
-      <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-float)]">
+      <div className="overflow-hidden rounded-md border border-border bg-card shadow-[var(--shadow-float)]">
         <div className="flex items-center gap-2 border-b border-border bg-muted/60 px-4 py-3">
           <span className="size-2.5 rounded-full bg-input" />
           <span className="size-2.5 rounded-full bg-input" />
@@ -55,18 +55,18 @@ export function HeroVisual() {
       </div>
 
       {/* Missed-call text-back */}
-      <div className="absolute bottom-0 -left-1 w-[68%] max-w-[270px] animate-rise rounded-2xl border border-border bg-card p-3.5 shadow-[var(--shadow-float)] [animation-delay:200ms] sm:-left-10">
+      <div className="absolute bottom-0 -left-1 w-[68%] max-w-[270px] animate-rise rounded-md border border-border bg-card p-3.5 shadow-[var(--shadow-float)] [animation-delay:200ms] sm:-left-10">
         <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
           <MessageSquare className="size-3.5" />
           Missed call · auto-reply sent
         </div>
-        <p className="mt-2 rounded-xl rounded-tl-sm bg-muted px-3 py-2 text-[12px] leading-snug">
+        <p className="mt-2 rounded-md rounded-tl-sm bg-muted px-3 py-2 text-[12px] leading-snug">
           Sorry we missed you! Book a time here or reply and we&apos;ll call right back.
         </p>
       </div>
 
       {/* New booking */}
-      <div className="absolute top-0 right-3 animate-rise rounded-2xl border border-border bg-card px-3.5 py-3 shadow-[var(--shadow-float)] [animation-delay:350ms] sm:-right-8">
+      <div className="absolute top-0 right-3 animate-rise rounded-md border border-border bg-card px-3.5 py-3 shadow-[var(--shadow-float)] [animation-delay:350ms] sm:-right-8">
         <div className="flex items-center gap-2.5">
           <span className="flex size-7 items-center justify-center rounded-full bg-accent-soft text-accent">
             <CalendarCheck className="size-3.5" />
@@ -79,7 +79,7 @@ export function HeroVisual() {
       </div>
 
       {/* Review */}
-      <div className="absolute right-6 bottom-2 hidden animate-rise rounded-2xl border border-border bg-card px-3.5 py-3 shadow-[var(--shadow-float)] [animation-delay:500ms] sm:block">
+      <div className="absolute right-6 bottom-2 hidden animate-rise rounded-md border border-border bg-card px-3.5 py-3 shadow-[var(--shadow-float)] [animation-delay:500ms] sm:block">
         <div className="flex gap-0.5 text-accent">
           {Array.from({ length: 5 }).map((_, i) => (
             <Star key={i} className="size-3 fill-current" />

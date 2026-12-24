@@ -18,7 +18,7 @@ export function ClosingCta({
 }) {
   return (
     <section className="px-4 pb-20 sm:px-6">
-      <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 rounded-3xl border border-border bg-card p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+      <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 rounded-lg border border-border bg-card p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
         <div>
           <h2 className="font-display text-2xl font-medium text-balance sm:text-3xl">{title}</h2>
           <p className="mt-2 max-w-md text-muted-foreground text-pretty">{body}</p>

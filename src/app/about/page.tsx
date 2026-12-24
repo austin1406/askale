@@ -63,7 +63,7 @@ export default function AboutPage() {
               )}
             </ul>
           </div>
-          <div className="rounded-2xl border border-border bg-background p-4 shadow-[var(--shadow-soft)] sm:p-6">
+          <div className="rounded-md border border-border bg-background p-4 shadow-[var(--shadow-soft)] sm:p-6">
             <ServiceAreaMap />
           </div>
         </div>

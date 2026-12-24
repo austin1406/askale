@@ -77,7 +77,7 @@ async function Dashboard() {
 
       <ul className="mt-8 space-y-4">
         {leads.map((lead) => (
-          <li key={lead.id} className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
+          <li key={lead.id} className="rounded-md border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-medium">

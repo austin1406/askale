@@ -11,7 +11,7 @@ export function Section({
 }) {
   return (
     <section id={id} className={cn("scroll-mt-16 border-t border-border", className)}>
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">{children}</div>
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">{children}</div>
     </section>
   );
 }

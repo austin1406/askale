@@ -17,7 +17,7 @@ export function ServiceCards({ variant = "full" }: { variant?: "full" | "compact
             ["100", "SEO"],
             ["0.8s", "Load time"],
           ].map(([value, label]) => (
-            <div key={label} className="rounded-xl border border-border bg-background px-3 py-3">
+            <div key={label} className="rounded-md border border-border bg-background px-3 py-3">
               <p className="text-2xl font-semibold tracking-tight tabular-nums">{value}</p>
               <p className="mt-0.5 font-mono text-[11px] text-muted-foreground">{label}</p>
             </div>
@@ -54,8 +54,8 @@ export function ServiceCards({ variant = "full" }: { variant?: "full" | "compact
         <>
       <Card className="md:col-span-2" icon={MessageSquare} title="Missed-call text-back" body="Miss a call on a job? The caller gets a text in seconds, not a voicemail.">
         <div className="mt-6 space-y-1.5 text-[12px]">
-          <p className="w-fit max-w-[85%] rounded-xl rounded-tl-sm bg-muted px-3 py-2">Hi! Sorry we missed you. How can we help?</p>
-          <p className="ml-auto w-fit max-w-[85%] rounded-xl rounded-tr-sm bg-foreground px-3 py-2 text-background">Need a quote for a water heater</p>
+          <p className="w-fit max-w-[85%] rounded-md rounded-tl-sm bg-muted px-3 py-2">Hi! Sorry we missed you. How can we help?</p>
+          <p className="ml-auto w-fit max-w-[85%] rounded-md rounded-tr-sm bg-foreground px-3 py-2 text-background">Need a quote for a water heater</p>
         </div>
       </Card>
 
@@ -74,7 +74,7 @@ export function ServiceCards({ variant = "full" }: { variant?: "full" | "compact
       </Card>
 
       <Card className="md:col-span-2" icon={Bot} title="AI chat for your FAQs" body="Answers the questions you hear daily, in your words, with your prices.">
-        <div className="mt-6 rounded-xl border border-border bg-background p-3 text-[12px]">
+        <div className="mt-6 rounded-md border border-border bg-background p-3 text-[12px]">
           <p className="text-muted-foreground">Do you work Saturdays?</p>
           <p className="mt-1.5">Yes, 8 AM to 2 PM. Want me to find you a slot?</p>
         </div>
@@ -114,7 +114,7 @@ function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border bg-card p-6 transition-shadow hover:shadow-[var(--shadow-soft)]",
+        "rounded-md border border-border bg-card p-6 transition-shadow hover:shadow-[var(--shadow-soft)]",
         horizontal && "md:grid md:grid-cols-[1fr_1.2fr] md:items-center md:gap-8",
         className,
       )}

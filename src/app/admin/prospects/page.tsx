@@ -70,7 +70,7 @@ async function Prospects() {
           </h2>
           <ul className="mt-4 space-y-4">
             {list.map((p) => (
-              <li key={p.id} className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
+              <li key={p.id} className="rounded-md border border-border bg-card p-5 shadow-[var(--shadow-soft)]">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <p className="font-medium">
                     {p.maps_url ? (
