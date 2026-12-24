@@ -7,7 +7,7 @@ import { site } from "@/site.config";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: `Websites and automations for local businesses in ${site.areaServed.slice(0, 2).join(" and ")}: booking, missed-call text-back, review requests and AI chat.`,
+  description: `Websites, a simple CRM and automations for local businesses in ${site.areaServed.slice(0, 2).join(" and ")}: booking, missed-call text-back, review requests and AI chat.`,
 };
 
 export default function ServicesPage() {
@@ -15,7 +15,7 @@ export default function ServicesPage() {
     <>
       <Section>
         <SectionHeader
-          title="A website first. Automations when they save you time."
+          title="A website and a CRM first. Automations when they save you time."
           body="Each piece is built once and reused across clients, which is why it's fast and fairly priced."
         />
         <div className="mt-10">

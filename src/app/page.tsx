@@ -28,7 +28,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="mt-7 max-w-md text-lg text-muted-foreground text-pretty">
-              I&apos;m {site.owner}. I build fast websites and simple automations for local
+              I&apos;m {site.owner}. I build websites, a simple CRM to track every customer and job, and automations for local
               businesses in {site.areaServed.slice(0, 2).join(" and ").replaceAll(", TX", "")}, at
               fixed prices.
             </p>
@@ -59,7 +59,7 @@ export default function Home() {
       {/* Services teaser */}
       <Section>
         <SectionHeader
-          title="A website first. Automations when they save you time."
+          title="A website and a CRM first. Automations when they save you time."
           body="Every piece has a fixed price, and you can add automations later."
         />
         <div className="mt-10">

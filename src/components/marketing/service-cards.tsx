@@ -13,6 +13,11 @@ const services = [
     plans: [website.name, both.name],
   },
   {
+    title: "A CRM for every customer and job",
+    body: "Every customer, note and job in one place, a simple board from new lead to done, and tasks so nothing slips.",
+    plans: [website.name, both.name],
+  },
+  {
     title: "Online booking",
     body: "Customers pick a time at any hour. Automatic reminders cut no-shows.",
     plans: automationPlans,
@@ -78,7 +83,7 @@ export function ServiceCards({ variant = "full" }: { variant?: "full" | "compact
           href="/services"
           className="mt-6 inline-flex items-center gap-1.5 rounded-sm text-sm font-medium underline decoration-foreground/30 transition-colors duration-150 hover:text-accent hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          All six services, including automations <ArrowRight className="size-3.5" />
+          All seven services, including automations <ArrowRight className="size-3.5" />
         </Link>
       )}
     </div>
