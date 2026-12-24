@@ -57,10 +57,10 @@ export default function Home() {
       {/* Services teaser */}
       <Section>
         <SectionHeader
-          title="Everything a local business needs online. Nothing it doesn't."
-          body="Start with a website, then add the automations that actually save you time."
+          title="A website first. Automations when they save you time."
+          body="Every piece has a fixed price, and you can add automations later."
         />
-        <div className="mt-14">
+        <div className="mt-10">
           <ServiceCards variant="compact" />
         </div>
       </Section>

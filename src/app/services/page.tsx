@@ -15,10 +15,10 @@ export default function ServicesPage() {
     <>
       <Section>
         <SectionHeader
-          title="Everything a local business needs online. Nothing it doesn't."
-          body="Start with a website, then add the automations that actually save you time. Each piece is built once and reused, so you get it fast and at a fair price."
+          title="A website first. Automations when they save you time."
+          body="Each piece is built once and reused across clients, which is why it's fast and fairly priced."
         />
-        <div className="mt-14">
+        <div className="mt-10">
           <ServiceCards />
         </div>
       </Section>
