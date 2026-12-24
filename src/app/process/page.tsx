@@ -21,8 +21,8 @@ export default function ProcessPage() {
       </Section>
 
       <ClosingCta
-        title="Ready to start the clock?"
-        body="Book the free audit call and we'll have a fixed-price proposal in your inbox the next day."
+        title="It starts with a free audit call."
+        body="Book the free audit call and you'll have a fixed-price proposal in your inbox the next day."
         secondaryHref="/pricing"
         secondaryLabel="See pricing"
       />

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { HeroVisual } from "@/components/marketing/hero-visual";
 import { Section, SectionHeader } from "@/components/marketing/section";
@@ -7,6 +7,7 @@ import { ServiceCards } from "@/components/marketing/service-cards";
 import { PricingCards } from "@/components/marketing/pricing-cards";
 import { ProcessSteps } from "@/components/marketing/process-steps";
 import { HonestTrade } from "@/components/marketing/honest-trade";
+import { ClosingCta } from "@/components/marketing/closing-cta";
 import { Scribble } from "@/components/hand";
 import { Ruler } from "@/components/ruler";
 import { Button } from "@/components/ui/button";
@@ -87,28 +88,10 @@ export default function Home() {
         <PricingCards variant="compact" />
       </Section>
 
-      {/* Closing CTA */}
-      <section className="px-4 pb-20 sm:px-6">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-lg bg-foreground px-6 py-14 text-background sm:px-12 sm:py-16">
-          <Ruler className="absolute inset-x-0 bottom-0 h-4 text-background/20" />
-          <div className="relative grid gap-8 md:grid-cols-[1.4fr_auto] md:items-end">
-            <div>
-              <h2 className="font-display text-4xl leading-[1.02] font-medium text-balance sm:text-6xl">
-                Not sure where to start? Ask.
-              </h2>
-              <p className="mt-4 max-w-lg text-background/65">
-                Book a free 30-minute audit. You&apos;ll get a short list of quick wins for your
-                business, whether you hire me or not.
-              </p>
-            </div>
-            <Button asChild size="lg" className="bg-background text-foreground hover:bg-background/90">
-              <Link href={site.bookingUrl}>
-                Book a free audit <ArrowUpRight />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <ClosingCta
+        title="Not sure where to start? Ask."
+        body="Book a free 30-minute audit. You'll get a short list of quick wins for your business, whether you hire me or not."
+      />
     </>
   );
 }

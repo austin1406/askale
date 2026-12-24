@@ -24,8 +24,8 @@ export default function ServicesPage() {
       </Section>
 
       <ClosingCta
-        title="See what each tier costs."
-        body="Two fixed-price plans, one-time setup plus a small monthly fee."
+        title="Compare the three plans."
+        body="Fixed prices: a one-time setup plus a small monthly fee."
         secondaryHref="/pricing"
         secondaryLabel="View pricing"
       />
