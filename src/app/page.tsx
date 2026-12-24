@@ -30,9 +30,8 @@ export default function Home() {
             <p className="mt-7 max-w-lg text-lg text-muted-foreground text-pretty">
               I&apos;m {site.owner}, founder of {site.name}. I build fast, mobile-first websites, a
               simple CRM that keeps every customer, note and job in one place, and automations for
-              booking, missed calls and reviews. Everything is built for local businesses in{" "}
-              {site.areaServed.slice(0, 2).join(" and ").replaceAll(", TX", "")}, with a fixed
-              price agreed before any work starts.
+              booking, missed calls and reviews. Everything is built for local businesses, with a fixed price agreed before
+              any work starts.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button asChild size="lg">
