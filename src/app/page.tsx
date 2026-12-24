@@ -28,9 +28,9 @@ export default function Home() {
               </span>
             </h1>
             <p className="mt-7 max-w-md text-lg text-muted-foreground text-pretty">
-              I&apos;m {site.owner}. I build websites, a simple CRM to track every customer and job, and automations for local
-              businesses in {site.areaServed.slice(0, 2).join(" and ").replaceAll(", TX", "")}, at
-              fixed prices.
+              I&apos;m {site.owner}, founder of {site.name}. I build websites, CRMs and automations that
+              help local businesses in {site.areaServed.slice(0, 2).join(" and ").replaceAll(", TX", "")} get
+              more calls and spend less time on admin, all at a fixed price.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button asChild size="lg">

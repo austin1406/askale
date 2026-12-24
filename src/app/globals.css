@@ -100,10 +100,11 @@ a {
   }
 }
 
-/* Display type: Fraunces, upright and only slightly soft, set tight. */
+/* Display type: Fraunces, upright with firm (not soft) shapes, a touch heavier, set tight. */
 .font-display {
-  font-variation-settings: "SOFT" 30, "WONK" 0;
-  letter-spacing: -0.03em;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  font-weight: 560;
+  letter-spacing: -0.035em;
 }
 
 /*
