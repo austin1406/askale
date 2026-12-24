@@ -6,6 +6,7 @@ import { Section, SectionHeader } from "@/components/marketing/section";
 import { ServiceCards } from "@/components/marketing/service-cards";
 import { PricingCards } from "@/components/marketing/pricing-cards";
 import { ProcessSteps } from "@/components/marketing/process-steps";
+import { HonestTrade } from "@/components/marketing/honest-trade";
 import { Scribble } from "@/components/hand";
 import { Ruler } from "@/components/ruler";
 import { Button } from "@/components/ui/button";
@@ -68,11 +69,14 @@ export default function Home() {
       {/* Process teaser */}
       <Section className="bg-card">
         <SectionHeader
+          stacked
           title={<>Ask on day 0. Live in about two weeks.</>}
-          body="No long discovery phase or jargon. You always know what's next and what it costs."
+          body="You always know what's next and what it costs."
         />
         <ProcessSteps variant="compact" />
       </Section>
+
+      <HonestTrade />
 
       {/* Pricing teaser */}
       <Section>
