@@ -27,10 +27,12 @@ export default function Home() {
                 <Scribble className="absolute -bottom-3 left-0" />
               </span>
             </h1>
-            <p className="mt-7 max-w-md text-lg text-muted-foreground text-pretty">
-              I&apos;m {site.owner}, founder of {site.name}. I build websites, CRMs and automations that
-              help local businesses in {site.areaServed.slice(0, 2).join(" and ").replaceAll(", TX", "")} get
-              more calls and spend less time on admin, all at a fixed price.
+            <p className="mt-7 max-w-lg text-lg text-muted-foreground text-pretty">
+              I&apos;m {site.owner}, founder of {site.name}. I build fast, mobile-first websites, a
+              simple CRM that keeps every customer, note and job in one place, and automations for
+              booking, missed calls and reviews. Everything is built for local businesses in{" "}
+              {site.areaServed.slice(0, 2).join(" and ").replaceAll(", TX", "")}, with a fixed
+              price agreed before any work starts.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button asChild size="lg">
