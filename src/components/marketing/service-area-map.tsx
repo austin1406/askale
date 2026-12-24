@@ -31,8 +31,8 @@ export function ServiceAreaMap() {
       {/* Rough lines for I-635 (east-west) and US-75 (north-south). */}
       <path d="M20 118 C 120 104, 220 98, 410 112" fill="none" stroke="currentColor" strokeOpacity="0.18" strokeWidth="2" />
       <path d="M296 10 C 280 90, 250 180, 214 296" fill="none" stroke="currentColor" strokeOpacity="0.18" strokeWidth="2" />
-      <text x="392" y="106" fontSize="9" fontFamily="var(--font-geist-mono)" fill="currentColor" opacity="0.4">635</text>
-      <text x="300" y="22" fontSize="9" fontFamily="var(--font-geist-mono)" fill="currentColor" opacity="0.4">75</text>
+      <text x="392" y="106" fontSize="9" fontFamily="var(--font-geist-mono)" fill="currentColor" opacity="0.6">635</text>
+      <text x="300" y="22" fontSize="9" fontFamily="var(--font-geist-mono)" fill="currentColor" opacity="0.6">75</text>
 
       {/* Service radius between the two home bases. */}
       <ellipse cx="160" cy="168" rx="190" ry="118" fill="var(--accent)" fillOpacity="0.06" stroke="var(--accent)" strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="2 6" strokeLinecap="round" />
@@ -49,7 +49,7 @@ export function ServiceAreaMap() {
         ) : (
           <g key={p.name}>
             <circle cx={p.x} cy={p.y} r="3" fill="currentColor" opacity="0.45" />
-            <text x={p.x + 8} y={p.y + 4} fontSize="11" fill="currentColor" opacity="0.55">
+            <text x={p.x + 8} y={p.y + 4} fontSize="12" fill="var(--muted-foreground)">
               {p.name}
             </text>
           </g>

@@ -5,23 +5,22 @@
  * One ink, one paper, one accent used sparingly.
  */
 :root {
-  /* Warm paper, dark coffee ink, terracotta accent, sage secondary. */
-  --background: #f7f1e6;
-  --foreground: #241c15;
-  --card: #fffbf4;
-  --card-foreground: #241c15;
-  --primary: #241c15;
-  --primary-foreground: #f7f1e6;
-  --accent: #b9532a;
-  --accent-foreground: #fffbf4;
-  --accent-soft: #f6e2d4;
-  --sage: #61704f;
-  --muted: #efe6d6;
-  --muted-foreground: #6b5f52;
-  --border: #e3d7c3;
-  --input: #d6c8b0;
-  --ring: #b9532a;
-  --success: #4f7a3a;
+  /* Warm off-white paper, dark coffee ink, one terracotta accent. */
+  --background: #f8f5ef;
+  --foreground: #221a14;
+  --card: #fffdf9;
+  --card-foreground: #221a14;
+  --primary: #221a14;
+  --primary-foreground: #f8f5ef;
+  --accent: #a3461d;
+  --accent-foreground: #fffdf9;
+  --accent-soft: #f3e4d9;
+  --muted: #f1ece3;
+  --muted-foreground: #655a4e;
+  --border: #e4dccf;
+  --input: #cfc3b1;
+  --ring: #a3461d;
+  --success: #3f6b2e;
   --warning: #b7791f;
   --destructive: #a8321f;
   color-scheme: light;
@@ -44,17 +43,16 @@
   --color-ring: var(--ring);
   --color-success: var(--success);
   --color-warning: var(--warning);
-  --color-sage: var(--sage);
   --color-destructive: var(--destructive);
   --font-sans: var(--font-instrument);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-fraunces);
   --font-hand: var(--font-caveat);
 
-  --shadow-soft: 0 1px 2px rgb(60 40 20 / 0.05), 0 10px 28px -14px rgb(60 40 20 / 0.18);
-  --shadow-float: 0 1px 2px rgb(60 40 20 / 0.07), 0 28px 56px -24px rgb(60 40 20 / 0.35);
+  --shadow-soft: 0 1px 2px rgb(40 28 18 / 0.05), 0 4px 12px -6px rgb(40 28 18 / 0.10);
+  --shadow-float: 0 1px 2px rgb(40 28 18 / 0.06), 0 16px 32px -16px rgb(40 28 18 / 0.22);
 
-  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-rise: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   @keyframes rise {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: none; }
@@ -64,6 +62,8 @@
 body {
   background-color: var(--background);
   color: var(--foreground);
+  line-height: 1.65;
+  caret-color: var(--accent);
   /* Faint paper grain. */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -77,13 +77,19 @@ html {
   color: var(--accent-foreground);
 }
 
-/* Fine grid used behind the hero only. */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(60 40 20 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(60 40 20 / 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black 40%, transparent 100%);
+html {
+  scrollbar-color: var(--input) transparent;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+/* Prices, dates and counts line up. */
+.font-mono,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -94,10 +100,11 @@ html {
   }
 }
 
-/* Display type: Fraunces with its soft, slightly wonky shapes. */
+/* Display type: Fraunces, upright with firm (not soft) shapes, a touch heavier, set tight. */
 .font-display {
-  font-variation-settings: "SOFT" 100, "WONK" 1;
-  letter-spacing: -0.025em;
+  font-variation-settings: "SOFT" 0, "WONK" 0;
+  font-weight: 560;
+  letter-spacing: -0.035em;
 }
 
 /*

@@ -36,7 +36,7 @@ export default function FaqPage() {
       </Section>
 
       <ClosingCta
-        title="Still deciding?"
+        title="Ask me the rest on a call."
         body="The free audit call answers the rest, and there's no pressure to buy anything."
       />
     </>

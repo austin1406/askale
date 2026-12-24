@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/site.config";
 
-/** The small closing-CTA band used at the end of every dedicated sub-page. */
+/** The closing band at the end of every page: one statement, one booking button. */
 export function ClosingCta({
   title,
   body,
@@ -17,21 +17,30 @@ export function ClosingCta({
   secondaryLabel?: string;
 }) {
   return (
-    <section className="px-4 pb-20 sm:px-6">
-      <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 rounded-3xl border border-border bg-card p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
+    <section className="bg-foreground text-background">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 md:grid-cols-[1fr_auto] md:items-end md:py-20">
         <div>
-          <h2 className="font-display text-2xl font-medium text-balance sm:text-3xl">{title}</h2>
-          <p className="mt-2 max-w-md text-muted-foreground text-pretty">{body}</p>
+          <h2 className="font-display text-3xl leading-tight font-medium text-balance sm:text-5xl">{title}</h2>
+          <p className="mt-3 max-w-lg text-background/70 text-pretty">{body}</p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
           {secondaryHref && secondaryLabel && (
-            <Button asChild size="lg" variant="outline">
+            <Button
+              asChild
+              size="lg"
+              variant="ghost"
+              className="text-background hover:bg-background/10 focus-visible:ring-offset-foreground"
+            >
               <Link href={secondaryHref}>
                 {secondaryLabel} <ArrowRight />
               </Link>
             </Button>
           )}
-          <Button asChild size="lg">
+          <Button
+            asChild
+            size="lg"
+            className="bg-background text-foreground hover:bg-background/85 focus-visible:ring-offset-foreground"
+          >
             <Link href={site.bookingUrl}>Book a free audit</Link>
           </Button>
         </div>

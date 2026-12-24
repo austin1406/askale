@@ -7,7 +7,7 @@ import { site } from "@/site.config";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: `Websites and automations for local businesses in ${site.areaServed.slice(0, 2).join(" and ")}: booking, missed-call text-back, review requests and AI chat.`,
+  description: `Websites, a simple CRM and automations for local businesses in ${site.areaServed.slice(0, 2).join(" and ")}: booking, missed-call text-back, review requests and AI chat.`,
 };
 
 export default function ServicesPage() {
@@ -15,17 +15,17 @@ export default function ServicesPage() {
     <>
       <Section>
         <SectionHeader
-          title="Everything a local business needs online. Nothing it doesn't."
-          body="Start with a website, then add the automations that actually save you time. Each piece is built once and reused, so you get it fast and at a fair price."
+          title="A website and a CRM first. Automations when they save you time."
+          body="Each piece is built once and reused across clients, which is why it's fast and fairly priced."
         />
-        <div className="mt-14">
+        <div className="mt-10">
           <ServiceCards />
         </div>
       </Section>
 
       <ClosingCta
-        title="See what each tier costs."
-        body="Two fixed-price plans, one-time setup plus a small monthly fee."
+        title="Compare the three plans."
+        body="Fixed prices: a one-time setup plus a small monthly fee."
         secondaryHref="/pricing"
         secondaryLabel="View pricing"
       />

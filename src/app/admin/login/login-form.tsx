@@ -12,7 +12,7 @@ export function LoginForm() {
   const [state, action, pending] = useActionState<LoginState, FormData>(signIn, {});
 
   return (
-    <form action={action} className="mt-8 space-y-5 rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
+    <form action={action} className="mt-8 space-y-5 rounded-md border border-border bg-card p-6 shadow-[var(--shadow-soft)]">
       <div className="space-y-2">
         <Label htmlFor="email">Email</Label>
         <Input id="email" name="email" type="email" autoComplete="username" defaultValue={state.email} required />

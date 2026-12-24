@@ -7,10 +7,10 @@ export const site = {
   name: "Askale",
   shortName: "Askale",
   url: "https://askale.app",
-  tagline: "Websites and simple automations for local businesses",
+  tagline: "Websites, CRMs and automations for local businesses",
   motto: "Ask. Then scale.",
   description:
-    "Fast, mobile-friendly websites and time-saving automations for local businesses in Richardson and Irving, TX. Fixed prices, no long contracts.",
+    "Fast websites, a simple CRM to track every customer and job, and time-saving automations for local businesses in Richardson and Irving, TX. Fixed prices, no long contracts.",
   owner: "Austin",
   email: "hello@askale.app", // forwarded to Austin's inbox via Porkbun email forwarding
   bookingUrl: "/contact#book",
@@ -26,6 +26,7 @@ export const site = {
       features: [
         "Up to 5 pages, built for phones first",
         "Contact or quote form that emails you",
+        "A simple CRM: every customer, note and job in one place",
         "Google-friendly setup: speed, local SEO, business schema",
         "Hosting, security updates and uptime monitoring",
         "Small text and photo changes each month",

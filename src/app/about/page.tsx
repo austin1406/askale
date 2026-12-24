@@ -18,7 +18,7 @@ export default function AboutPage() {
       <Section>
         <div className="grid items-center gap-12 md:grid-cols-[auto_1fr] md:gap-20">
           <figure className="mx-auto w-56 -rotate-2 rounded-sm bg-card p-3 pb-4 shadow-[var(--shadow-float)] md:mx-0">
-            <div className="flex aspect-[4/5] items-center justify-center rounded-[2px] bg-gradient-to-br from-accent-soft via-muted to-[#e4dccb]">
+            <div className="flex aspect-[4/5] items-center justify-center rounded-[2px] bg-muted">
               <LogoMark className="size-28" />
             </div>
             <figcaption className="mt-3 text-center font-hand text-2xl leading-none">
@@ -63,7 +63,7 @@ export default function AboutPage() {
               )}
             </ul>
           </div>
-          <div className="rounded-2xl border border-border bg-background p-4 shadow-[var(--shadow-soft)] sm:p-6">
+          <div className="rounded-md border border-border bg-background p-4 shadow-[var(--shadow-soft)] sm:p-6">
             <ServiceAreaMap />
           </div>
         </div>

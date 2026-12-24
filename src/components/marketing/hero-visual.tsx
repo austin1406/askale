@@ -1,92 +1,73 @@
-import { CalendarCheck, MessageSquare, Star } from "lucide-react";
+import { usd } from "@/lib/utils";
+import { site } from "@/site.config";
 
 /**
- * A composed product shot: a sample client website in a browser frame,
- * with the automations around it (text-back, booking, review).
- * The business shown is fictional.
+ * The hero object: a sample of the one-page proposal every client gets after the audit call.
+ * Real deliverable, real prices from site.config, nothing invented.
  */
 export function HeroVisual() {
+  const plan = site.pricing[0];
+
   return (
-    <div className="relative mx-auto w-full max-w-[560px] pt-6 pb-16" aria-hidden="true">
-      {/* Browser frame */}
-      <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-float)]">
-        <div className="flex items-center gap-2 border-b border-border bg-muted/60 px-4 py-3">
-          <span className="size-2.5 rounded-full bg-input" />
-          <span className="size-2.5 rounded-full bg-input" />
-          <span className="size-2.5 rounded-full bg-input" />
-          <span className="ml-3 flex-1 truncate rounded-md bg-card px-3 py-1 font-mono text-[11px] text-muted-foreground">
-            northsideplumbing.com
-          </span>
-        </div>
-        <div className="p-5 pb-8 sm:p-7 sm:pb-10">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold tracking-tight">Northside Plumbing</span>
-            <span className="rounded-full bg-primary px-3 py-1 text-[11px] font-medium text-primary-foreground">
-              Book online
-            </span>
+    <figure className="mx-auto w-full max-w-[460px] lg:mr-0">
+      <div className="relative">
+        {/* A second sheet peeking out underneath, so it reads as paper, not a UI card. */}
+        <div
+          aria-hidden
+          className="absolute inset-0 translate-x-2 translate-y-2 rotate-[1.5deg] rounded-sm border border-border bg-muted"
+        />
+
+        <div className="relative -rotate-[0.75deg] rounded-sm border border-border bg-card px-6 pt-6 pb-7 shadow-[var(--shadow-float)] sm:px-8 sm:pt-8">
+          <div className="flex items-baseline justify-between gap-4 border-b border-foreground pb-3">
+            <p className="font-display text-xl font-medium">Proposal</p>
+            <p className="text-xs text-muted-foreground">
+              Prepared by {site.owner}
+            </p>
           </div>
-          <p className="mt-8 text-[22px] leading-tight font-semibold tracking-[-0.03em] sm:text-[26px]">
-            Same-day plumbing in Richardson.
-          </p>
-          <p className="mt-2 max-w-[80%] text-[13px] text-muted-foreground">
-            Licensed, insured, upfront pricing. Book a 2-hour window in under a minute.
-          </p>
-          <div className="mt-6 grid grid-cols-3 gap-2">
-            {["Today 2–4 PM", "Today 4–6 PM", "Tue 8–10 AM"].map((slot, i) => (
-              <span
-                key={slot}
-                className={
-                  i === 0
-                    ? "rounded-lg border border-foreground bg-foreground px-2 py-2 text-center text-[11px] font-medium text-background"
-                    : "rounded-lg border border-border px-2 py-2 text-center text-[11px] text-muted-foreground"
-                }
+
+          <dl className="text-sm">
+            {[
+              ["For", "Your business"],
+              [
+                "What I'll build",
+                `${plan.name}: ${plan.features[0].toLowerCase()}`,
+              ],
+              ["Live in", "About two weeks"],
+              ["Billing", "Fixed, never hourly"],
+            ].map(([term, value]) => (
+              <div
+                key={term}
+                className="grid grid-cols-[7.5rem_1fr] gap-3 border-b border-border py-2.5"
               >
-                {slot}
-              </span>
+                <dt className="text-muted-foreground">{term}</dt>
+                <dd>{value}</dd>
+              </div>
             ))}
+          </dl>
+
+          <div className="mt-4 flex items-end justify-between gap-4">
+            <div>
+              <p className="text-xs text-muted-foreground">One-time setup</p>
+              <p className="font-display text-4xl font-medium tabular-nums">
+                {usd(plan.setup)}
+              </p>
+            </div>
+            <p className="pb-1 text-right text-sm text-muted-foreground tabular-nums">
+              then {usd(plan.monthly)}/mo
+              <br />
+              cancel with 30 days&apos; notice
+            </p>
           </div>
-          <div className="mt-6 flex items-center justify-end gap-4 border-t border-border pt-4 font-mono text-[11px] text-muted-foreground">
-            <span className="hidden sm:inline">
-              <span className="text-success">●</span> Mobile score 98
-            </span>
-            <span>Loads in 0.8s</span>
-          </div>
+
+          <p className="mt-6 font-hand text-2xl leading-tight text-accent">
+            Price is agreed before I start. — {site.owner}
+          </p>
         </div>
       </div>
 
-      {/* Missed-call text-back */}
-      <div className="absolute bottom-0 -left-1 w-[68%] max-w-[270px] animate-rise rounded-2xl border border-border bg-card p-3.5 shadow-[var(--shadow-float)] [animation-delay:200ms] sm:-left-10">
-        <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
-          <MessageSquare className="size-3.5" />
-          Missed call · auto-reply sent
-        </div>
-        <p className="mt-2 rounded-xl rounded-tl-sm bg-muted px-3 py-2 text-[12px] leading-snug">
-          Sorry we missed you! Book a time here or reply and we&apos;ll call right back.
-        </p>
-      </div>
-
-      {/* New booking */}
-      <div className="absolute top-0 right-3 animate-rise rounded-2xl border border-border bg-card px-3.5 py-3 shadow-[var(--shadow-float)] [animation-delay:350ms] sm:-right-8">
-        <div className="flex items-center gap-2.5">
-          <span className="flex size-7 items-center justify-center rounded-full bg-accent-soft text-accent">
-            <CalendarCheck className="size-3.5" />
-          </span>
-          <div>
-            <p className="text-[12px] font-medium">New booking</p>
-            <p className="font-mono text-[10.5px] text-muted-foreground">Today · 2:00 PM</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Review */}
-      <div className="absolute right-6 bottom-2 hidden animate-rise rounded-2xl border border-border bg-card px-3.5 py-3 shadow-[var(--shadow-float)] [animation-delay:500ms] sm:block">
-        <div className="flex gap-0.5 text-accent">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <Star key={i} className="size-3 fill-current" />
-          ))}
-        </div>
-        <p className="mt-1 text-[11.5px] text-muted-foreground">Review request sent</p>
-      </div>
-    </div>
+      <figcaption className="mt-5 text-center text-sm text-muted-foreground lg:text-left">
+        Sample of the one-page proposal you get the day after your audit call.
+      </figcaption>
+    </figure>
   );
 }

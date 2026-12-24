@@ -34,7 +34,7 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <div className="flex flex-col items-start gap-3 rounded-2xl border border-border bg-card p-8 shadow-[var(--shadow-soft)]">
+      <div className="flex flex-col items-start gap-3 rounded-md border border-border bg-card p-8 shadow-[var(--shadow-soft)]">
         <CheckCircle2 className="size-7 text-success" />
         <p className="font-display text-2xl font-medium">Thanks, message received.</p>
         <p className="text-muted-foreground">
@@ -45,7 +45,7 @@ export function ContactForm() {
   }
 
   return (
-    <form action={action} noValidate className="space-y-5 rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] sm:p-8">
+    <form action={action} noValidate className="space-y-5 rounded-md border border-border bg-card p-6 shadow-[var(--shadow-soft)] sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="name" label="Your name" error={err.name}>
           <Input id="name" name="name" defaultValue={v.name} autoComplete="name" required aria-invalid={!!err.name} />

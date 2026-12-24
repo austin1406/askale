@@ -12,42 +12,49 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1fr_1.2fr] md:py-24">
-      <div>
-        <p className="font-hand text-2xl leading-none text-accent">Say hello</p>
-        <h1 className="font-display mt-4 text-[2.6rem] leading-[1] font-medium text-balance sm:text-6xl">
+    <section className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+      <div className="lg:sticky lg:top-24 lg:self-start">
+        <h1 className="font-display text-[2.6rem] leading-[1.02] font-medium text-balance sm:text-6xl">
           Book a free 30-minute audit
         </h1>
-        <p className="mt-5 text-lg text-muted-foreground text-pretty">
-          Tell me a little about your business. We&apos;ll hop on a call, look at how customers find
-          you today, and I&apos;ll point out the quickest wins. No pressure to buy anything.
+        <p className="mt-5 max-w-md text-lg text-muted-foreground text-pretty">
+          We&apos;ll look at how customers find you today, and I&apos;ll point out the quickest
+          wins. No pressure to buy anything.
         </p>
-        <ul className="mt-8 space-y-4 text-muted-foreground">
+        <ul className="mt-8 space-y-3 text-muted-foreground">
           <li className="flex items-center gap-3">
-            <Mail className="size-5 text-accent" />
-            <a href={`mailto:${site.email}`} className="hover:text-foreground">
+            <Mail className="size-4 shrink-0" aria-hidden />
+            <a
+              href={`mailto:${site.email}`}
+              className="underline decoration-foreground/30 transition-colors duration-150 hover:text-foreground"
+            >
               {site.email}
             </a>
           </li>
           <li className="flex items-center gap-3">
-            <MapPin className="size-5 text-accent" />
+            <MapPin className="size-4 shrink-0" aria-hidden />
             {site.areaServed.join(" · ")}
           </li>
           <li className="flex items-center gap-3">
-            <Clock className="size-5 text-accent" />
+            <Clock className="size-4 shrink-0" aria-hidden />
             Replies within one business day
           </li>
         </ul>
       </div>
 
-      <div id="book" className="scroll-mt-24 space-y-6">
-        <ContactForm />
+      <div className="space-y-12">
         {site.calLink && (
-          <div>
-            <p className="mb-3 font-hand text-2xl text-accent">or pick a time yourself</p>
+          <div id="book" className="scroll-mt-24">
+            <h2 className="mb-4 font-display text-2xl font-medium">Pick a time</h2>
             <CalEmbed />
           </div>
         )}
+        <div id={site.calLink ? "message" : "book"} className="scroll-mt-24">
+          <h2 className="mb-4 font-display text-2xl font-medium">
+            {site.calLink ? "Or send me a message" : "Send me a message"}
+          </h2>
+          <ContactForm />
+        </div>
       </div>
     </section>
   );
