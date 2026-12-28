@@ -28,9 +28,24 @@ const services = [
     plans: automationPlans,
   },
   {
+    title: "New-lead texts and after-hours replies",
+    body: "A text the moment a lead comes in, and an AI reply that answers them while you're closed.",
+    plans: automationPlans,
+  },
+  {
     title: "More Google reviews",
     body: "A short, friendly review request goes out after every job.",
     plans: automationPlans,
+  },
+  {
+    title: "Rebooking and referrals",
+    body: "When a job is marked done, customers get a reminder to book again and a simple way to refer a friend.",
+    plans: [both.name],
+  },
+  {
+    title: "Text inbox",
+    body: "Read and answer every customer text from one place, alongside their history in the CRM.",
+    plans: [both.name],
   },
   {
     title: "AI chat for your FAQs",
@@ -38,8 +53,13 @@ const services = [
     plans: automationPlans,
   },
   {
+    title: "Add-ons, priced per job",
+    body: "AI phone receptionist, win-back texts for past customers, AI replies to your reviews, and quotes and invoices.",
+    plans: ["Any plan, quoted up front"],
+  },
+  {
     title: "Custom automations",
-    body: "Quotes, follow-ups, invoices, weekly reports. If you do it by hand every week, it can probably run on its own.",
+    body: "Follow-ups, weekly reports, data entry. If you do it by hand every week, it can probably run on its own.",
     plans: ["Ask on the audit call"],
   },
 ];
@@ -83,7 +103,7 @@ export function ServiceCards({ variant = "full" }: { variant?: "full" | "compact
           href="/services"
           className="mt-6 inline-flex items-center gap-1.5 rounded-sm text-sm font-medium underline decoration-foreground/30 transition-colors duration-150 hover:text-accent hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          All seven services, including automations <ArrowRight className="size-3.5" />
+          Every service, including automations <ArrowRight className="size-3.5" />
         </Link>
       )}
     </div>

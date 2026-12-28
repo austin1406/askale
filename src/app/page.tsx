@@ -36,6 +36,7 @@ const pillars = [
     details: [
       "Online booking with automatic reminders",
       "Missed-call text-back and instant lead follow-up",
+      "New-lead texts to your phone and AI replies after hours",
       "Review requests after each job",
       "AI chat that answers your common questions",
     ],
