@@ -76,7 +76,7 @@ export function CalEmbed() {
       theme: "light",
       hideEventTypeDetails: false,
       layout: "month_view",
-      cssVarsPerTheme: { light: { "cal-brand": "#221a14" } },
+      cssVarsPerTheme: { light: { "cal-brand": "#1f1a16" } },
     });
   }, []);
 

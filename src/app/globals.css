@@ -5,21 +5,21 @@
  * One ink, one paper, one accent used sparingly.
  */
 :root {
-  /* Warm off-white paper, dark coffee ink, one terracotta accent. */
-  --background: #f8f5ef;
-  --foreground: #221a14;
-  --card: #fffdf9;
-  --card-foreground: #221a14;
-  --primary: #221a14;
-  --primary-foreground: #f8f5ef;
-  --accent: #a3461d;
-  --accent-foreground: #fffdf9;
-  --accent-soft: #f3e4d9;
-  --muted: #f1ece3;
-  --muted-foreground: #655a4e;
-  --border: #e4dccf;
-  --input: #cfc3b1;
-  --ring: #a3461d;
+  /* Walnut: soft off-white paper, dark coffee ink, one walnut-brown accent. */
+  --background: #f6f4f0;
+  --foreground: #1f1a16;
+  --card: #fdfcfa;
+  --card-foreground: #1f1a16;
+  --primary: #1f1a16;
+  --primary-foreground: #f6f4f0;
+  --accent: #7a4b2a;
+  --accent-foreground: #fdfcfa;
+  --accent-soft: #ece2d8;
+  --muted: #eeebe5;
+  --muted-foreground: #605850;
+  --border: #e1dcd4;
+  --input: #c7bfb3;
+  --ring: #7a4b2a;
   --success: #3f6b2e;
   --warning: #b7791f;
   --destructive: #a8321f;

@@ -8,7 +8,7 @@ const shell = (body: string) => `<!doctype html><html><body style="margin:0;back
 <div style="max-width:560px;margin:0 auto;padding:32px 24px">
 <p style="font-weight:700;font-size:20px;margin:0 0 24px">${esc(site.name.toLowerCase())}</p>
 ${body}
-<p style="margin-top:32px;font-size:12px;color:#6b5f52">${esc(site.name)} · ${esc(site.areaServed.slice(0, 2).join(" · "))}</p>
+<p style="margin-top:32px;font-size:12px;color:#6b5f52">${esc(site.name)} · ${esc(site.region)}</p>
 </div></body></html>`;
 
 /** Notification to Austin about a new lead. */

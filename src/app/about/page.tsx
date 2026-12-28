@@ -9,7 +9,7 @@ import { site } from "@/site.config";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${site.owner} builds ${site.name}: real software for the shops, salons, clinics and contractors around ${site.areaServed.slice(0, 2).join(" and ")}.`,
+  description: `${site.owner} builds websites, CRMs and automations for local businesses in ${site.region}.`,
 };
 
 export default function AboutPage() {
@@ -22,19 +22,18 @@ export default function AboutPage() {
               <LogoMark className="size-28" />
             </div>
             <figcaption className="mt-3 text-center font-hand text-2xl leading-none">
-              {site.owner} · Richardson, TX
+              {site.owner} · Dallas area
             </figcaption>
           </figure>
           <div className="max-w-2xl">
             <p className="font-display text-[1.75rem] leading-[1.2] text-balance sm:text-4xl">
-              I&apos;m a computer science student building real software for the shops, salons,
-              clinics and contractors around Richardson and Irving.
+              I build websites, CRMs and automations for local businesses in the Dallas area.
             </p>
             <p className="mt-6 text-muted-foreground text-pretty">
-              My prices are low on purpose: I&apos;m building a portfolio of local work. You get a
-              modern website and tools that save you time, built with the same stack software
-              companies use. I get a project I&apos;m proud to show. If it works for you, I&apos;ll
-              ask for a review.
+              I keep my prices affordable by reusing proven building blocks instead of starting
+              every project from scratch. You get a modern website and tools that save you time,
+              built with the same technology software companies use. You also work directly with me, from the first call through
+              launch and after.
             </p>
             <p className="mt-6 font-hand text-3xl text-accent">– {site.owner}</p>
           </div>
@@ -48,9 +47,8 @@ export default function AboutPage() {
               Local, and happy to stop by.
             </h2>
             <p className="mt-5 max-w-md text-muted-foreground text-pretty">
-              Based between Richardson and Irving, working with businesses across north Dallas:
-              Plano, Addison, Carrollton, Las Colinas, Garland and Dallas. We can meet at your shop,
-              or do everything over a call.
+              Working with businesses across the Dallas area, from Plano and Richardson to Irving and
+              Las Colinas. We can meet at your shop, or do everything over a call.
             </p>
             <ul className="mt-8 space-y-3 text-sm">
               {["Free audit, on a call or in person", "Replies within one business day", "Text me for small changes"].map(

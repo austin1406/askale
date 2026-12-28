@@ -24,7 +24,7 @@ export function SiteFooter() {
         <FooterCol title="Contact">
           <a href={`mailto:${site.email}`}>{site.email}</a>
           <Link href={site.bookingUrl}>Book a free audit</Link>
-          <span>{site.areaServed.slice(0, 2).join(" · ")}</span>
+          <span>Serving {site.region}</span>
         </FooterCol>
       </div>
       <div className="border-t border-border">
