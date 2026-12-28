@@ -30,6 +30,7 @@ export const site = {
         "Google-friendly setup: speed, local SEO, business schema",
         "Hosting, security updates and uptime monitoring",
         "Small text and photo changes each month",
+        "A short monthly report: leads and jobs done",
       ],
     },
     {
