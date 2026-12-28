@@ -33,7 +33,7 @@ export default function ContactPage() {
           </li>
           <li className="flex items-center gap-3">
             <MapPin className="size-4 shrink-0" aria-hidden />
-            {site.areaServed.join(" · ")}
+            Serving {site.region}
           </li>
           <li className="flex items-center gap-3">
             <Clock className="size-4 shrink-0" aria-hidden />

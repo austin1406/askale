@@ -7,7 +7,7 @@ import { site } from "@/site.config";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: `Websites, a simple CRM and automations for local businesses in ${site.areaServed.slice(0, 2).join(" and ")}: booking, missed-call text-back, review requests and AI chat.`,
+  description: `Websites, a simple CRM and automations for local businesses in ${site.region}: booking, missed-call text-back, review requests and AI chat.`,
 };
 
 export default function ServicesPage() {

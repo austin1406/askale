@@ -6,7 +6,7 @@ import { site } from "@/site.config";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: `Fixed prices for local businesses in ${site.areaServed.slice(0, 2).join(" and ")}: a ${"$" + site.pricing[0].setup} website, a ${"$" + site.pricing[1].setup} website with automations, or ${"$" + site.pricing[2].setup} automations for the site you already have. No long contracts.`,
+  description: `Fixed prices for local businesses in ${site.region}: a ${"$" + site.pricing[0].setup} website, a ${"$" + site.pricing[1].setup} website with automations, or ${"$" + site.pricing[2].setup} automations for the site you already have. No long contracts.`,
 };
 
 export default function PricingPage() {

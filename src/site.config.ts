@@ -10,12 +10,13 @@ export const site = {
   tagline: "Websites, CRMs and automations for local businesses",
   motto: "Ask. Then scale.",
   description:
-    "Fast websites, a simple CRM to track every customer and job, and time-saving automations for local businesses in Richardson and Irving, TX. Fixed prices, no long contracts.",
+    "Fast websites, a simple CRM to track every customer and job, and time-saving automations for local businesses in the Dallas area. Fixed prices, no long contracts.",
   owner: "Austin",
   email: "hello@askale.app", // forwarded to Austin's inbox via Porkbun email forwarding
   bookingUrl: "/contact#book",
   calLink: "askale/free-30-minute-audit", // Cal.com username/event. Empty hides the calendar.
-  areaServed: ["Richardson, TX", "Irving, TX", "Dallas–Fort Worth"],
+  region: "the Dallas area", // how the service area is described to visitors
+  areaServed: ["Richardson, TX", "Irving, TX", "Dallas–Fort Worth"], // for search engines (business schema)
   pricing: [
     {
       id: "website",
