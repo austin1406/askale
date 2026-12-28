@@ -79,8 +79,7 @@ export default function Home() {
               <Button
                 asChild
                 size="lg"
-                variant="ghost"
-                className="text-background hover:bg-background/10 focus-visible:ring-offset-foreground"
+                className="bg-accent text-accent-foreground hover:bg-accent/85 focus-visible:ring-offset-foreground"
               >
                 <Link href="/pricing">See pricing</Link>
               </Button>
