@@ -39,7 +39,7 @@ export const faqs = [
   },
   {
     q: "What does the monthly fee cover?",
-    a: "Hosting, security and software updates, uptime monitoring, small text and photo changes, and keeping any automations running.",
+    a: "Hosting, security and software updates, uptime monitoring, small text and photo changes, and keeping any automations running. Automation plans include up to 500 texts a month; if you need more, it's $10 for each extra 250.",
   },
   {
     q: "Who owns the website?",
