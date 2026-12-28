@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { site } from "@/site.config";
 
-/** Why the prices are lower than an agency's: a one-person business and reused building blocks. */
+/** Why the prices are lower than an agency's: reused building blocks and a fixed price. */
 export function HonestTrade() {
   return (
     <section className="border-t border-border">
@@ -10,9 +10,8 @@ export function HonestTrade() {
         <h2 className="font-display text-3xl leading-tight font-medium text-balance sm:text-4xl">Why the prices are lower</h2>
         <div className="max-w-xl">
           <p className="text-lg text-pretty">
-            {site.name} is a one-person business, so there&apos;s no office, sales team or account
-            managers to pay for. Each piece is built once and reused across clients, which keeps
-            setup fast and the price fixed.
+            Each piece is built once and reused across clients, which keeps setup fast and costs
+            low. You get a fixed price before any work starts.
           </p>
           <p className="mt-4 text-muted-foreground">
             <Link

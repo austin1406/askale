@@ -35,7 +35,7 @@ export const steps = [
 export const faqs = [
   {
     q: "Why are your prices lower than other agencies?",
-    a: "Askale is a one-person business, so there's no office, sales team or account managers to pay for. Each piece is built once and reused across clients, which keeps setup fast and the price fixed.",
+    a: "Each piece is built once and reused across clients, which keeps setup fast and costs low. You get a fixed price before any work starts.",
   },
   {
     q: "What does the monthly fee cover?",

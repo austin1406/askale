@@ -31,9 +31,9 @@ export default function AboutPage() {
               contractors around Richardson and Irving.
             </p>
             <p className="mt-6 text-muted-foreground text-pretty">
-              {site.name} is a one-person business, which keeps costs low and my prices affordable.
-              You get a modern website and tools that save you time, built with the same technology
-              software companies use. You also work directly with me, from the first call through
+              I keep my prices affordable by reusing proven building blocks instead of starting
+              every project from scratch. You get a modern website and tools that save you time,
+              built with the same technology software companies use. You also work directly with me, from the first call through
               launch and after.
             </p>
             <p className="mt-6 font-hand text-3xl text-accent">– {site.owner}</p>
