@@ -27,14 +27,14 @@ export default function AboutPage() {
           </figure>
           <div className="max-w-2xl">
             <p className="font-display text-[1.75rem] leading-[1.2] text-balance sm:text-4xl">
-              I&apos;m a computer science student building real software for the shops, salons,
-              clinics and contractors around Richardson and Irving.
+              I build websites, CRMs and automations for the shops, salons, clinics and
+              contractors around Richardson and Irving.
             </p>
             <p className="mt-6 text-muted-foreground text-pretty">
-              My prices are low on purpose: I&apos;m building a portfolio of local work. You get a
-              modern website and tools that save you time, built with the same stack software
-              companies use. I get a project I&apos;m proud to show. If it works for you, I&apos;ll
-              ask for a review.
+              {site.name} is a one-person business, which keeps costs low and my prices affordable.
+              You get a modern website and tools that save you time, built with the same technology
+              software companies use. You also work directly with me, from the first call through
+              launch and after.
             </p>
             <p className="mt-6 font-hand text-3xl text-accent">– {site.owner}</p>
           </div>

@@ -34,8 +34,8 @@ export const steps = [
 
 export const faqs = [
   {
-    q: "Why are your prices so low?",
-    a: "I'm a computer science student building a portfolio of real local work. The lower price is a trade: if you're happy, I ask for a testimonial and a Google review.",
+    q: "Why are your prices lower than other agencies?",
+    a: "Askale is a one-person business, so there's no office, sales team or account managers to pay for. Each piece is built once and reused across clients, which keeps setup fast and the price fixed.",
   },
   {
     q: "What does the monthly fee cover?",
