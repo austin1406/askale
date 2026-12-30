@@ -7,6 +7,7 @@ import { SystemStatus } from "@/app/admin/system-status";
 import { Button } from "@/components/ui/button";
 import { requireAdmin } from "@/lib/admin-auth";
 import { LEAD_STAGES, STAGE_LABELS, type Lead } from "@/lib/leads";
+import { utmFromSource } from "@/lib/utm";
 
 export default function AdminPage() {
   return (
@@ -92,6 +93,9 @@ async function Dashboard() {
                     <a className="text-accent underline underline-offset-4" href={`tel:${lead.phone}`}>
                       {lead.phone}
                     </a>
+                  )}
+                  {utmFromSource(lead.source) && (
+                    <span className="text-muted-foreground">Came from: {utmFromSource(lead.source)}</span>
                   )}
                 </p>
               </div>

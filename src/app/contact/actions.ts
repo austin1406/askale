@@ -10,6 +10,7 @@ import { checkContactRateLimit } from "@/lib/rate-limit";
 import { sendContactEmails } from "@/lib/send-contact-emails";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { verifyTurnstile } from "@/lib/turnstile";
+import { leadSource, utmLabel } from "@/lib/utm";
 import { site } from "@/site.config";
 
 /**
@@ -40,7 +41,7 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
     if (fieldErrors.company_website) return { status: "success" };
     return { status: "error", message: "Please fix the highlighted fields.", fieldErrors, values };
   }
-  const lead = { ...parsed.data };
+  const lead = { ...parsed.data, utm: utmLabel(parsed.data.utm) };
   delete lead.company_website;
 
   // 2. Rate limit by IP.
@@ -67,7 +68,7 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
         phone: lead.phone || null,
         business: lead.business || null,
         message: lead.message,
-        source: "website_contact_form",
+        source: leadSource(lead.utm),
       })
       .select("id")
       .single();

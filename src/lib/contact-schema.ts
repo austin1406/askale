@@ -17,6 +17,8 @@ export const contactSchema = z.object({
     .trim()
     .min(10, "Tell me a little more (at least 10 characters).")
     .max(2000, "Please keep it under 2,000 characters."),
+  // Where the visitor came from (utm_ tags), as JSON from the browser. Cleaned again on the server.
+  utm: z.string().max(400).optional().or(z.literal("")),
   // Honeypot: real people never see or fill this field.
   company_website: z.string().max(0).optional().or(z.literal("")),
 });

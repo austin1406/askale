@@ -3,6 +3,7 @@ import { Mail, MapPin, Clock } from "lucide-react";
 
 import { CalEmbed } from "@/components/cal-embed";
 import { ContactForm } from "@/components/contact-form";
+import { CopyButton } from "@/components/copy-button";
 import { site } from "@/site.config";
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export default function ContactPage() {
             >
               {site.email}
             </a>
+            <CopyButton value={site.email} label="Copy" />
           </li>
           <li className="flex items-center gap-3">
             <MapPin className="size-4 shrink-0" aria-hidden />
