@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 
 import { submitContact } from "@/app/contact/actions";
@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { ContactState } from "@/lib/contact-schema";
+import { UTM_STORAGE_KEY } from "@/lib/utm";
 
 const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
@@ -31,6 +32,16 @@ export function ContactForm() {
   const [state, action, pending] = useActionState<ContactState, FormData>(submitContact, { status: "idle" });
   const err = state.status === "error" ? (state.fieldErrors ?? {}) : {};
   const v = state.status === "error" ? (state.values ?? {}) : {};
+  const [utm, setUtm] = useState("");
+
+  useEffect(() => {
+    try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- browser storage is only readable after hydration
+      setUtm(localStorage.getItem(UTM_STORAGE_KEY) ?? "");
+    } catch {
+      // Storage blocked: send no source.
+    }
+  }, []);
 
   if (state.status === "success") {
     return (
@@ -71,6 +82,8 @@ export function ContactForm() {
           aria-invalid={!!err.message}
         />
       </Field>
+
+      <input type="hidden" name="utm" value={utm} />
 
       {/* Honeypot, hidden from people and screen readers. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">

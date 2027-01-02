@@ -3,6 +3,7 @@ import { Caveat, Fraunces, Geist_Mono, Instrument_Sans } from "next/font/google"
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { UtmCapture } from "@/components/utm-capture";
 import { site } from "@/site.config";
 import "./globals.css";
 
@@ -58,8 +59,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <a
+          href="#main"
+          className="sr-only z-[60] rounded-md bg-foreground px-4 py-2 text-sm font-medium text-background focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Skip to content
+        </a>
         <SiteHeader />
-        <main className="flex-1">{children}</main>
+        <main id="main" tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </main>
+        <UtmCapture />
         <SiteFooter />
       </body>
     </html>

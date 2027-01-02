@@ -18,6 +18,7 @@ export function newLeadEmail(lead: ContactInput) {
     ["Email", lead.email],
     ["Phone", lead.phone],
     ["Business", lead.business],
+    ["Came from", lead.utm],
   ];
   return {
     subject: `New lead: ${lead.name}${lead.business ? ` (${lead.business})` : ""}`,
